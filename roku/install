@@ -1,0 +1,31 @@
+#!/bin/sh
+# Zip the WallFrames Roku app and, given a Roku, sideload it there as the developer channel.
+#
+#   roku/install                          only builds roku/out/wallframes.zip
+#   roku/install --saver <roku address>   a screensaver only (Main() left out): what a Roku should keep
+#   roku/install <roku address>           with Main(): starts by itself after the install, for a test
+#
+# Copied from mission-control's roku/install (Skippy's Calendar). A Roku holds ONE sideloaded app: installing replaces
+# whatever was there (here, one Roku keeps Skippy's Calendar: the guard below refuses it). The password is the Rokus'
+# developer password, read from ROKU_DEV_PASSWORD or ~/.config/roku/dev-password (mode 600, outside every repo).
+# Bump build_version in roku/manifest after any change, or the Roku answers "Identical to previous version".
+# (Claude Sonnet 5.5, 2026-12-03)
+set -eu
+saver=""
+if [ "${1:-}" = "--saver" ]; then saver=1; shift; fi
+here=$(cd "$(dirname "$0")" && pwd)
+stage="$here/out/stage"
+rm -rf "$stage"
+mkdir -p "$stage"
+cp -r "$here/manifest" "$here/source" "$here/components" "$here/images" "$stage/"
+[ -z "$saver" ] || sed -i '/^sub Main(/,/^end sub/d' "$stage/source/main.brs"
+zip="$here/out/wallframes.zip"
+rm -f "$zip"
+(cd "$stage" && python3 -m zipfile -c "$zip" manifest source components images)     # no zip program on claude-dev
+echo "built $zip"
+[ $# -ge 1 ] || exit 0
+pwfile="$HOME/.config/roku/dev-password"
+[ -n "${ROKU_DEV_PASSWORD:-}" ] || { [ -r "$pwfile" ] && ROKU_DEV_PASSWORD=$(head -n1 "$pwfile"); }
+: "${ROKU_DEV_PASSWORD:?set ROKU_DEV_PASSWORD, or put the Roku's developer password in ~/.config/roku/dev-password}"
+curl -sS -m 60 --digest -u "rokudev:$ROKU_DEV_PASSWORD" -F "mysubmit=Install" -F "archive=@$zip" "http://$1/plugin_install" \
+  | grep -o "Install Success\|Identical to previous version[^<]*\|Install Failure[^<]*\|Compilation Failed[^<]*\|401 Unauthorized" || echo "the Roku said nothing this script knows; open http://$1/ to see"

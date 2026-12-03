@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Screens core, Roku (was WallFrames' roku/components/PiwigoTask, 2026-12-03). One read of a Piwigo gallery's API (ws.php), as a guest, off the render thread. Set base (the gallery's address),
+     mode ("albums" or "pictures") and, for pictures, album (an id, or "" for every picture), then control = "RUN".
+     The scene makes a new one for each read. (Claude Sonnet 5.5, 2026-12-03) -->
+<component name="ScreensPiwigoTask" extends="Task">
+  <interface>
+    <field id="base" type="string" />
+    <field id="mode" type="string" value="pictures" />
+    <field id="album" type="string" />
+    <field id="result" type="assocarray" />
+  </interface>
+  <script type="text/brightscript" uri="pkg:/components/screens/ScreensPiwigoTask.brs" />
+</component>

@@ -1,0 +1,23 @@
+/* Screens core: the prints engine's look, WallFrames' (assets/css/styles.css): a 12 px white border, a deep shadow,
+   the frame faded in and out over 0.8 s, and the Ken Burns motion of tilt, zoom and drift from per-print variables.
+   (Claude Sonnet 5.5, 2026-12-03) */
+.print {
+  position: absolute; opacity: 0; pointer-events: none;
+  transition: opacity .8s ease; transform: translate(-50%, -50%);
+}
+.print.is-in { opacity: 1; }
+.print.is-tappable { pointer-events: auto; cursor: zoom-in; }
+.print-inner {
+  display: block; border: 12px solid #fff; box-shadow: 0 18px 40px rgba(0, 0, 0, .75); background: #101010;
+  overflow: hidden; transform-origin: center center;
+  --tilt: 0deg; --zoomStart: 1.04; --zoomEnd: 1.10; --panStartX: 0%; --panStartY: 0%; --panEndX: 0%; --panEndY: 0%;
+  animation: prints-kenburns 22s ease-in-out infinite alternate;
+}
+.print-inner img { display: block; width: 100%; height: auto; }
+@keyframes prints-kenburns {
+  0%   { transform: rotate(var(--tilt)) scale(var(--zoomStart)) translate(var(--panStartX), var(--panStartY)); }
+  100% { transform: rotate(var(--tilt)) scale(var(--zoomEnd)) translate(var(--panEndX), var(--panEndY)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .print-inner { animation: none; transform: rotate(var(--tilt)); }
+}

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<!-- WallFrames on the Screens core (merge step 3): the table of prints from a Piwigo, read as a guest straight from
+     Piwigo's ws.php (no PHP of ours). Served from the photo host at :8080/wall/. It replaced the PHP
+     WallFrames on 2026-12-03 (Andy); :8080/wallframes/ forwards here. Nothing is ever written on or around a picture.
+     (Claude Sonnet 5.5, 2026-12-03) -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WallFrames</title>
+<link rel="stylesheet" href="core/core.css">
+<link rel="stylesheet" href="core/engine-prints.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div id="wall" aria-hidden="true"></div>
+
+<div id="loading"><div class="spinner"></div><p>Loading photos…</p></div>
+
+<div id="bar" class="screens-chrome">
+  <div>
+    <div id="album-title">Loading albums…</div>
+    <div class="sub">WallFrames · home Piwigo</div>
+  </div>
+  <div class="controls">
+    <select id="album" aria-label="Album"><option value="">Loading…</option></select>
+    <button id="order" type="button">In order</button>
+    <button id="fullscreen" type="button">Full screen</button>
+    <button id="open-settings" type="button" aria-expanded="false">Settings</button>
+  </div>
+</div>
+
+<div id="settings" hidden>
+  <h2>Slideshow settings</h2>
+  <label>Movement (0 none, 1 normal, 2 more)<input id="movement" type="number" min="0" max="5" step="0.5"></label>
+  <label>Motion speed (1 normal, 2 fast)<input id="speed" type="number" min="0.3" max="3" step="0.1"></label>
+  <label>Print lifetime (seconds)<input id="lifetime" type="number" min="1" step="1"></label>
+  <label>Prints on screen<input id="frames" type="number" min="1" max="30" step="1"></label>
+  <label>Upright photo size (0.3–1.0)<input id="portrait" type="number" min="0.3" max="1" step="0.05"></label>
+  <label>Piwigo address<input id="piwigo" type="url" autocomplete="off"></label>
+  <p class="hint">Link to this album: <span id="link"></span></p>
+  <div class="actions">
+    <button id="copy-link" type="button">Copy link</button>
+    <button id="apply" type="button">Apply</button>
+    <button id="close-settings" type="button">Close</button>
+  </div>
+</div>
+
+<script src="vendor/nosleep.min.js"></script>
+<script src="core/screen.js"></script>
+<script src="core/time.js"></script>
+<script src="core/pictures.js"></script>
+<script src="core/engine-prints.js"></script>
+<script src="build-info.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Screens core, Roku: one print (was WallFrames' roku/components/Frame, 2026-12-03). One WallFrames frame: a picture in a 12 px white border with a shadow, tilted, zooming and drifting back and forth
+     (WallFrames' styles.css .frame-inner and kenburns-slow, 22 s each way). No words on it or around it (Andy,
+     2026-12-02). The scene sets `show` to lay a picture (fading the old one out first) and `hide` to take it away;
+     `risen` fires as the new picture starts to fade in, so the scene can put this frame on top; `failed` carries the
+     address of a picture that would not load. After mission-control's roku/components/Print. ScreensPrints lays these; an app can also lay its own.
+     (Claude Sonnet 5.5, 2026-12-03) -->
+<component name="ScreensPrint" extends="Group">
+  <interface>
+    <field id="show" type="assocarray" alwaysNotify="true" />
+    <field id="hide" type="boolean" alwaysNotify="true" />
+    <field id="risen" type="boolean" alwaysNotify="true" />
+    <field id="failed" type="string" alwaysNotify="true" />
+  </interface>
+  <script type="text/brightscript" uri="pkg:/components/screens/ScreensPrint.brs" />
+  <children>
+    <Group id="mover" opacity="0">
+      <Rectangle id="shadow" color="0x000000A0" />
+      <Rectangle id="frame" color="0xFFFFFFFF" />
+      <Rectangle id="under" color="0x101010FF" />
+      <Poster id="pic" loadDisplayMode="scaleToFit" />
+    </Group>
+    <Animation id="fadeIn" duration="0.8" easeFunction="inOutQuad">
+      <FloatFieldInterpolator key="[0.0, 1.0]" keyValue="[0.0, 1.0]" fieldToInterp="mover.opacity" />
+    </Animation>
+    <Animation id="fadeOut" duration="0.8" easeFunction="inOutQuad">
+      <FloatFieldInterpolator id="fadeOutI" key="[0.0, 1.0]" keyValue="[1.0, 0.0]" fieldToInterp="mover.opacity" />
+    </Animation>
+    <Animation id="burns" duration="44" repeat="true" easeFunction="linear">
+      <Vector2DFieldInterpolator id="burnScale" key="[0.0, 1.0]" keyValue="[[1.0, 1.0], [1.0, 1.0]]" fieldToInterp="mover.scale" />
+      <Vector2DFieldInterpolator id="burnMove" key="[0.0, 1.0]" keyValue="[[0.0, 0.0], [0.0, 0.0]]" fieldToInterp="mover.translation" />
+    </Animation>
+    <Timer id="wait" repeat="false" duration="0.9" />
+  </children>
+</component>

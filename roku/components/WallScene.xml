@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- WallFrames on a Roku: the core's table of prints (ScreensPrints, core/roku) on black, fed from a Piwigo. The only
+     words are the note when there are no pictures to show. (Claude Sonnet 5.5, 2026-12-03) -->
+<component name="WallScene" extends="Scene">
+  <script type="text/brightscript" uri="pkg:/components/prefs.brs" />
+  <script type="text/brightscript" uri="pkg:/components/WallScene.brs" />
+  <children>
+    <Rectangle width="1920" height="1080" color="0x000000FF" />
+    <ScreensPrints id="wall" frames="7" interval="4" lifetime="20" />
+    <Label id="note" translation="[160, 480]" width="1600" height="120" horizAlign="center" vertAlign="center"
+           wrap="true" font="font:MediumSystemFont" color="0xC8CCD4FF" />
+    <Timer id="retry" repeat="false" duration="60" />
+    <Timer id="refresh" repeat="true" duration="1800" />
+  </children>
+</component>

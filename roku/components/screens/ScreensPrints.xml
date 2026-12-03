@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Screens core, Roku: the table of prints, the Roku twin of core/engine-prints.js. Give it `pictures` (an array of
+     { u, w, h }: the address and, if known, the size) and set `running` to true; it lays `frames` prints and every
+     `interval` seconds swaps one whose `lifetime` (±40 %) is up. `order` is "sequential" or "random"; `paused` holds
+     the wall as it is. It reports `allBad` when none of the pictures would load. A new `pictures` keeps the wall and
+     fills it up if it was short. Nothing is ever written on or around a print (Andy, 2026-12-02).
+     The library lives at pkg:/components/screens/ in every app that uses it (the installer copies core/roku there).
+     (Claude Sonnet 5.5, 2026-12-03) -->
+<component name="ScreensPrints" extends="Group">
+  <interface>
+    <field id="pictures" type="array" alwaysNotify="true" onChange="onPictures" />
+    <field id="order" type="string" value="sequential" />
+    <field id="frames" type="integer" value="7" />
+    <field id="interval" type="float" value="4" />
+    <field id="lifetime" type="float" value="20" />
+    <field id="running" type="boolean" value="false" onChange="onRunning" />
+    <field id="paused" type="boolean" value="false" />
+    <field id="allBad" type="boolean" value="false" />
+  </interface>
+  <script type="text/brightscript" uri="pkg:/components/screens/ScreensPrints.brs" />
+  <children>
+    <Group id="table" />
+    <Timer id="tick" repeat="true" duration="4" />
+  </children>
+</component>
